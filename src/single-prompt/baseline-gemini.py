@@ -37,6 +37,7 @@ from pydantic import BaseModel, Field
 # Google Gemini API
 try:
     from google import genai
+
     GEMINI_AVAILABLE = True
 except ImportError:
     GEMINI_AVAILABLE = False
@@ -50,21 +51,13 @@ from tqdm.auto import tqdm
 # Logging
 import logging
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    datefmt="%H:%M:%S"
-)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s", datefmt="%H:%M:%S")
 logger = logging.getLogger(__name__)
 
 # Import prompt builder
 try:
-    from prompt_builder import (
-        build_system_prompt,
-        build_user_prompt,
-        Step as PromptStep,
-        ReferenceEntry as PromptRef
-    )
+    from prompt_builder import build_system_prompt, build_user_prompt, Step as PromptStep, ReferenceEntry as PromptRef
+
     PROMPT_BUILDER_AVAILABLE = True
 except ImportError:
     PROMPT_BUILDER_AVAILABLE = False
@@ -80,7 +73,7 @@ MODEL_NAME = "gemini-2.5-pro"
 TEMPERATURE = 1.0
 
 # Judge model settings (use Gemini Flash for faster judging)
-JUDGE_MODEL = "gemini-2.0-flash-exp"
+JUDGE_MODEL = "gemini-2.5-flash"
 JUDGE_TEMPERATURE = 0.2
 
 # Input/Output paths
@@ -94,6 +87,11 @@ USER_PROMPT_TEMPLATE_PATH = "prompts/user_prompt_template.md"
 # Web fetching settings
 FETCH_WEB_CONTENT = True  # Fetch web content from reference URLs
 MAX_REFERENCE_LENGTH = 3000  # Maximum characters per reference (0 for no limit)
+
+# Validation and retry settings
+MAX_RETRIES = 3  # Maximum number of retry attempts
+MAX_STEPS = 50  # Maximum number of steps
+MAX_SENTENCES_PER_STEP = 10  # Maximum number of sentences per step
 
 
 # ============================================================================
@@ -151,11 +149,7 @@ class StepModel(BaseModel):
 
 
 class GeneratedOutput(BaseModel):
-    procedure_steps: List[StepModel] = Field(
-        description="実験手順のリスト",
-        min_length=1,
-        max_length=50
-    )
+    procedure_steps: List[StepModel] = Field(description="実験手順のリスト", min_length=1, max_length=50)
 
 
 class JudgeOutput(BaseModel):
@@ -274,6 +268,68 @@ def load_example_jsonl(path: str):
 
 
 # ============================================================================
+# Validation Functions
+# ============================================================================
+
+
+def count_sentences(text: str) -> int:
+    """Count the number of sentences in text using Japanese sentence delimiters"""
+    # Japanese sentence delimiters: 。！？
+    # Also count . ! ? for English sentences
+    sentence_delimiters = ["。", "！", "？", ".", "!", "?"]
+
+    # Remove trailing delimiters
+    text = text.strip()
+
+    # Count sentences by splitting on delimiters
+    count = 0
+    for delimiter in sentence_delimiters:
+        count += text.count(delimiter)
+
+    # If no delimiters found but text exists, count as 1 sentence
+    if count == 0 and text:
+        count = 1
+
+    return count
+
+
+def validate_procedure_steps(steps: List[Step]) -> tuple[bool, List[str]]:
+    """
+    Validate procedure steps against constraints
+
+    Returns:
+        tuple[bool, List[str]]: (is_valid, error_messages)
+    """
+    errors = []
+
+    # Check number of steps
+    if len(steps) > MAX_STEPS:
+        errors.append(f"手順数が多すぎます: {len(steps)}ステップ (最大: {MAX_STEPS})")
+
+    # Check each step
+    for step in steps:
+        # Check sentence count
+        sentence_count = count_sentences(step.text)
+        if sentence_count > MAX_SENTENCES_PER_STEP:
+            errors.append(
+                f"procedure_steps[{step.id}] の文数が多すぎます: {sentence_count}文 (最大: {MAX_SENTENCES_PER_STEP}文)"
+            )
+
+        # Check if text is empty
+        if not step.text.strip():
+            errors.append(f"procedure_steps[{step.id}] のテキストが空です")
+
+    # Check step IDs are sequential starting from 1
+    expected_ids = list(range(1, len(steps) + 1))
+    actual_ids = [s.id for s in steps]
+    if actual_ids != expected_ids:
+        errors.append(f"ステップIDが1から昇順になっていません: {actual_ids}")
+
+    is_valid = len(errors) == 0
+    return is_valid, errors
+
+
+# ============================================================================
 # Generation Functions
 # ============================================================================
 
@@ -291,7 +347,7 @@ def build_prompt_text(sample: ExampleSample) -> str:
             references=sample.input.references,
             template_path=USER_PROMPT_TEMPLATE_PATH,
             fetch_web_content=FETCH_WEB_CONTENT,
-            max_reference_length=MAX_REFERENCE_LENGTH
+            max_reference_length=MAX_REFERENCE_LENGTH,
         )
         return f"{sys_prompt}\n\n{user_prompt}"
     else:
@@ -299,7 +355,7 @@ def build_prompt_text(sample: ExampleSample) -> str:
         lines = []
         lines.append("あなたは生命科学実験の専門家です。以下の Input を読み、")
         lines.append("日本語で実行可能な実験手順（procedure_steps）を返してください。")
-        lines.append("制約: ステップ数は最大50、各ステップは10文以下、idは1から昇順。")
+        lines.append("制約: ステップ数は最大50、各ステップは10文以下、idは1から昇順。簡潔に述べること。")
         lines.append("")
         lines.append(f"【実験指示】\n{sample.input.instruction}")
 
@@ -326,8 +382,51 @@ def build_prompt_text(sample: ExampleSample) -> str:
         return "\n".join(lines)
 
 
+def generate_single_procedure(
+    client: genai.Client, sample: ExampleSample, schema: dict, retry_count: int = 0
+) -> List[Step]:
+    """
+    Generate procedure for a single sample with validation
+
+    Args:
+        client: Gemini client
+        sample: Sample to generate procedure for
+        schema: JSON schema for structured output
+        retry_count: Current retry attempt number
+
+    Returns:
+        List of validated steps
+    """
+    prompt = build_prompt_text(sample)
+
+    # Add validation requirements to prompt if retrying
+    if retry_count > 0:
+        prompt += "\n\n【重要な制約】\n"
+        prompt += f"- 手順数は最大{MAX_STEPS}ステップ\n"
+        prompt += f"- 各ステップは{MAX_SENTENCES_PER_STEP}文以下で簡潔に記述してください\n"
+        prompt += "- ステップIDは1から昇順の連番にしてください\n"
+        prompt += "\n前回の生成で検証エラーが発生しました。上記の制約を厳守してください。"
+
+    response = client.models.generate_content(
+        model=MODEL_NAME,
+        contents=prompt,
+        config={
+            "temperature": TEMPERATURE,
+            "response_mime_type": "application/json",
+            "response_schema": schema,
+        },
+    )
+
+    # Parse JSON response
+    parsed_dict = json.loads(response.text)
+    parsed = GeneratedOutput(**parsed_dict)
+    steps = [Step(id=s.id, text=s.text) for s in sorted(parsed.procedure_steps, key=lambda x: x.id)][:MAX_STEPS]
+
+    return steps
+
+
 def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
-    """Generate experimental procedures using Gemini API"""
+    """Generate experimental procedures using Gemini API with validation and retry"""
     client = genai.Client(api_key=api_key)
     results: list[dict] = []
 
@@ -335,34 +434,50 @@ def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
     schema = GeneratedOutput.model_json_schema()
 
     for sm in tqdm(samples, desc="Generating procedures (Gemini)"):
-        prompt = build_prompt_text(sm)
-        try:
-            response = client.models.generate_content(
-                model=MODEL_NAME,
-                contents=prompt,
-                config={
-                    "temperature": TEMPERATURE,
-                    "response_mime_type": "application/json",
-                    "response_schema": schema,
-                }
-            )
+        steps = []
 
-            # Parse JSON response
-            parsed_dict = json.loads(response.text)
-            parsed = GeneratedOutput(**parsed_dict)
-            steps = [
-                Step(id=s.id, text=s.text)
-                for s in sorted(parsed.procedure_steps, key=lambda x: x.id)
-            ][:50]
+        # Try up to MAX_RETRIES times
+        for attempt in range(MAX_RETRIES):
+            try:
+                steps = generate_single_procedure(client, sm, schema, retry_count=attempt)
 
-        except Exception as e:
-            print(f"❌ 生成失敗: {sm.id}: {e}")
-            steps = []
+                # Validate the generated steps
+                is_valid, errors = validate_procedure_steps(steps)
 
-        results.append({
-            "id": sm.id,
-            "procedure_steps": [{"id": s.id, "text": s.text} for s in steps],
-        })
+                if is_valid:
+                    # Validation passed
+                    if attempt > 0:
+                        logger.info(f"✅ {sm.id}: 検証成功 (試行 {attempt + 1}/{MAX_RETRIES})")
+                    break
+                else:
+                    # Validation failed
+                    error_msg = "; ".join(errors)
+                    logger.warning(f"⚠️ {sm.id}: 検証失敗 (試行 {attempt + 1}/{MAX_RETRIES}): {error_msg}")
+
+                    if attempt < MAX_RETRIES - 1:
+                        # Retry with updated prompt
+                        logger.info(f"🔄 {sm.id}: リトライ中...")
+                        time.sleep(1)  # Brief pause before retry
+                    else:
+                        # Max retries reached
+                        logger.error(f"❌ {sm.id}: 最大試行回数に到達。検証エラーを含む結果を返します")
+
+            except Exception as e:
+                logger.error(f"❌ {sm.id}: 生成失敗 (試行 {attempt + 1}/{MAX_RETRIES}): {e}")
+
+                if attempt < MAX_RETRIES - 1:
+                    logger.info(f"🔄 {sm.id}: リトライ中...")
+                    time.sleep(1)
+                else:
+                    logger.error(f"❌ {sm.id}: 最大試行回数に到達。空の結果を返します")
+                    steps = []
+
+        results.append(
+            {
+                "id": sm.id,
+                "procedure_steps": [{"id": s.id, "text": s.text} for s in steps],
+            }
+        )
 
     print(f"✅ 生成完了: {len(results)} samples")
     return results
@@ -423,17 +538,10 @@ def build_judge_prompt(sample: ExampleSample, steps: List[Step]) -> str:
     return f"{system}\n\n{user}"
 
 
-def judge_with_llm(
-    samples: List[ExampleSample],
-    generated: list[dict],
-    api_key: str
-) -> pd.DataFrame:
+def judge_with_llm(samples: List[ExampleSample], generated: list[dict], api_key: str) -> pd.DataFrame:
     """Evaluate generated procedures using Gemini-as-a-judge"""
     client = genai.Client(api_key=api_key)
-    proc_map = {
-        g["id"]: [Step(id=it["id"], text=it["text"]) for it in g["procedure_steps"]]
-        for g in generated
-    }
+    proc_map = {g["id"]: [Step(id=it["id"], text=it["text"]) for it in g["procedure_steps"]] for g in generated}
     rows = []
     quota_exhausted = False
 
@@ -446,13 +554,15 @@ def judge_with_llm(
     for sm in tqdm(samples, desc="Evaluating procedures (Gemini)"):
         if quota_exhausted:
             print(f"⏭️ スキップ採点: {sm.id}（クォータ不足）")
-            rows.append({
-                "id": sm.id,
-                "general_score": 0.0,
-                "specific_score": 0.0,
-                "total_score": 0.0,
-                "notes": "skipped_due_to_quota",
-            })
+            rows.append(
+                {
+                    "id": sm.id,
+                    "general_score": 0.0,
+                    "specific_score": 0.0,
+                    "total_score": 0.0,
+                    "notes": "skipped_due_to_quota",
+                }
+            )
             continue
 
         steps = proc_map.get(sm.id, [])
@@ -466,31 +576,35 @@ def judge_with_llm(
                     "temperature": JUDGE_TEMPERATURE,
                     "response_mime_type": "application/json",
                     "response_schema": schema,
-                }
+                },
             )
 
             parsed_dict = json.loads(response.text)
             parsed = JudgeOutput(**parsed_dict)
-            rows.append({
-                "id": sm.id,
-                "general_score": parsed.general_score,
-                "specific_score": parsed.specific_score,
-                "total_score": parsed.final_score,
-                "notes": parsed.notes or "",
-            })
+            rows.append(
+                {
+                    "id": sm.id,
+                    "general_score": parsed.general_score,
+                    "specific_score": parsed.specific_score,
+                    "total_score": parsed.final_score,
+                    "notes": parsed.notes or "",
+                }
+            )
 
         except Exception as e:
             print(f"❌ 評価失敗: {sm.id}: {e}")
             if _is_quota_error(e):
                 print("⚠️ APIクォータ不足のため、以降の採点を中断します。")
                 quota_exhausted = True
-            rows.append({
-                "id": sm.id,
-                "general_score": 0.0,
-                "specific_score": 0.0,
-                "total_score": 0.0,
-                "notes": "evaluation_failed",
-            })
+            rows.append(
+                {
+                    "id": sm.id,
+                    "general_score": 0.0,
+                    "specific_score": 0.0,
+                    "total_score": 0.0,
+                    "notes": "evaluation_failed",
+                }
+            )
 
     return pd.DataFrame(rows)
 
@@ -533,8 +647,7 @@ def main():
     print("=" * 60)
     generated_results = generate_outputs(samples, api_key)
     if generated_results:
-        print(f"例: {generated_results[0]['id']} → "
-              f"{len(generated_results[0]['procedure_steps'])} steps")
+        print(f"例: {generated_results[0]['id']} → {len(generated_results[0]['procedure_steps'])} steps")
 
     # Save generated results to JSONL
     ts = time.strftime("%Y%m%d_%H%M%S")
