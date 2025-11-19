@@ -6,7 +6,13 @@ GitHub: https://github.com/lasa-or-jp/la-bench.git
 
 Usage:
     export OPENAI_API_KEY="your-api-key"
-    python baseline_responses_api.py
+    python baseline-gpt5.1.py
+
+Features:
+    - External prompt templates support
+    - Web content fetching for references
+    - Enhanced prompt with safety alignment and quality guidelines
+    - Responses API with reasoning effort control
 """
 
 import os
@@ -17,8 +23,12 @@ from typing import Dict, List, Optional, Set, Any
 from pathlib import Path
 from dataclasses import dataclass, field
 import warnings
+import sys
 
 warnings.filterwarnings("ignore")
+
+# Add src directory to path for imports
+sys.path.insert(0, str(Path(__file__).parent))
 
 # Data processing
 import pandas as pd
@@ -41,8 +51,25 @@ from tqdm.auto import tqdm
 # Logging
 import logging
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s", datefmt="%H:%M:%S")
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+    datefmt="%H:%M:%S"
+)
 logger = logging.getLogger(__name__)
+
+# Import prompt builder
+try:
+    from prompt_builder import (
+        build_system_prompt,
+        build_user_prompt,
+        Step as PromptStep,
+        ReferenceEntry as PromptRef
+    )
+    PROMPT_BUILDER_AVAILABLE = True
+except ImportError:
+    PROMPT_BUILDER_AVAILABLE = False
+    logger.warning("⚠️ prompt_builder module not found, using inline prompts")
 
 
 # ============================================================================
@@ -62,6 +89,13 @@ JUDGE_MAX_TOKENS = 2048
 # Input/Output paths
 JSONL_PATH = "data/public_test.jsonl"
 OUTPUT_DIR = Path("./outputs/runs")
+
+# Prompt paths
+SYSTEM_PROMPT_PATH = "prompts/system_prompt.md"
+USER_PROMPT_TEMPLATE_PATH = "prompts/user_prompt_template.md"
+
+# Web fetching settings
+FETCH_WEB_CONTENT = True  # Fetch web content from reference URLs
 
 
 # ============================================================================
@@ -250,35 +284,52 @@ def load_example_jsonl(path: str):
 def build_input_text(sample: ExampleSample) -> str:
     """
     Responses API用に単一の入力テキストを構築
+    Uses external prompt templates if available
     """
-    lines = []
-    lines.append("あなたは生命科学実験の専門家です。以下の Input を読み、")
-    lines.append("日本語で実行可能な実験手順（procedure_steps）を返してください。")
-    lines.append("制約: ステップ数は最大50、各ステップは10文以下、idは1から昇順。")
-    lines.append("")
-    lines.append(f"【実験指示】\n{sample.input.instruction}")
+    if PROMPT_BUILDER_AVAILABLE:
+        # Use external prompt builder
+        system_prompt = build_system_prompt(SYSTEM_PROMPT_PATH)
+        user_prompt = build_user_prompt(
+            instruction=sample.input.instruction,
+            mandatory_objects=sample.input.mandatory_objects,
+            source_protocol_steps=sample.input.source_protocol_steps,
+            expected_final_states=sample.input.expected_final_states,
+            references=sample.input.references,
+            template_path=USER_PROMPT_TEMPLATE_PATH,
+            fetch_web_content=FETCH_WEB_CONTENT
+        )
+        # Combine system and user prompts for Responses API
+        return f"{system_prompt}\n\n{user_prompt}"
+    else:
+        # Fallback to inline prompt construction
+        lines = []
+        lines.append("あなたは生命科学実験の専門家です。以下の Input を読み、")
+        lines.append("日本語で実行可能な実験手順（procedure_steps）を返してください。")
+        lines.append("制約: ステップ数は最大50、各ステップは10文以下、idは1から昇順。")
+        lines.append("")
+        lines.append(f"【実験指示】\n{sample.input.instruction}")
 
-    if sample.input.mandatory_objects:
-        lines.append("\n【使用する物品】")
-        for it in sorted(sample.input.mandatory_objects):
-            lines.append(f"- {it}")
+        if sample.input.mandatory_objects:
+            lines.append("\n【使用する物品】")
+            for it in sorted(sample.input.mandatory_objects):
+                lines.append(f"- {it}")
 
-    if sample.input.source_protocol_steps:
-        lines.append("\n【元プロトコルの手順（参考）】")
-        for st in sample.input.source_protocol_steps:
-            lines.append(f"- {st.id}. {st.text}")
+        if sample.input.source_protocol_steps:
+            lines.append("\n【元プロトコルの手順（参考）】")
+            for st in sample.input.source_protocol_steps:
+                lines.append(f"- {st.id}. {st.text}")
 
-    if sample.input.expected_final_states:
-        lines.append("\n【期待される最終状態】")
-        for fs in sorted(sample.input.expected_final_states):
-            lines.append(f"- {fs}")
+        if sample.input.expected_final_states:
+            lines.append("\n【期待される最終状態】")
+            for fs in sorted(sample.input.expected_final_states):
+                lines.append(f"- {fs}")
 
-    if sample.input.references:
-        lines.append("\n【参考文献】")
-        for ref in sample.input.references:
-            lines.append(f"- [{ref.id}] {ref.text}")
+        if sample.input.references:
+            lines.append("\n【参考文献】")
+            for ref in sample.input.references:
+                lines.append(f"- [{ref.id}] {ref.text}")
 
-    return "\n".join(lines)
+        return "\n".join(lines)
 
 
 def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
