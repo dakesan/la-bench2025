@@ -118,7 +118,10 @@ USER_PROMPT_TEMPLATE_PATH = "prompts/user_prompt_template.md"
 
 # Web fetching settings
 FETCH_WEB_CONTENT = True  # False にするとWeb取得を無効化
+MAX_REFERENCE_LENGTH = 3000  # 参考文献あたりの最大文字数（0で無制限）
 ```
+
+**重要**: `MAX_REFERENCE_LENGTH`のデフォルトは3000文字です。これは処理時間を短縮するための設定です。長い参考文献は途中で切り詰められます。必要に応じて調整してください。
 
 ## 使用方法
 

@@ -93,6 +93,7 @@ USER_PROMPT_TEMPLATE_PATH = "prompts/user_prompt_template.md"
 
 # Web fetching settings
 FETCH_WEB_CONTENT = True  # Fetch web content from reference URLs
+MAX_REFERENCE_LENGTH = 3000  # Maximum characters per reference (0 for no limit)
 
 
 # ============================================================================
@@ -286,7 +287,8 @@ def build_messages(sample: ExampleSample) -> list[dict]:
             expected_final_states=sample.input.expected_final_states,
             references=sample.input.references,
             template_path=USER_PROMPT_TEMPLATE_PATH,
-            fetch_web_content=FETCH_WEB_CONTENT
+            fetch_web_content=FETCH_WEB_CONTENT,
+            max_reference_length=MAX_REFERENCE_LENGTH
         )
     else:
         # Fallback to inline prompts
