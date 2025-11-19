@@ -383,7 +383,12 @@ def build_prompt_text(sample: ExampleSample) -> str:
 
 
 def generate_single_procedure(
-    client: genai.Client, sample: ExampleSample, schema: dict, retry_count: int = 0
+    client: genai.Client,
+    sample: ExampleSample,
+    schema: dict,
+    retry_count: int = 0,
+    previous_steps: Optional[List[Step]] = None,
+    validation_errors: Optional[List[str]] = None,
 ) -> List[Step]:
     """
     Generate procedure for a single sample with validation
@@ -393,19 +398,18 @@ def generate_single_procedure(
         sample: Sample to generate procedure for
         schema: JSON schema for structured output
         retry_count: Current retry attempt number
+        previous_steps: Previous generation output (for retry)
+        validation_errors: Validation errors from previous attempt
 
     Returns:
         List of validated steps
     """
-    prompt = build_prompt_text(sample)
-
-    # Add validation requirements to prompt if retrying
-    if retry_count > 0:
-        prompt += "\n\n【重要な制約】\n"
-        prompt += f"- 手順数は最大{MAX_STEPS}ステップ\n"
-        prompt += f"- 各ステップは{MAX_SENTENCES_PER_STEP}文以下で簡潔に記述してください\n"
-        prompt += "- ステップIDは1から昇順の連番にしてください\n"
-        prompt += "\n前回の生成で検証エラーが発生しました。上記の制約を厳守してください。"
+    if retry_count == 0 or previous_steps is None:
+        # First attempt: use original prompt
+        prompt = build_prompt_text(sample)
+    else:
+        # Retry: use previous output and ask for refinement
+        prompt = build_refinement_prompt(sample, previous_steps, validation_errors)
 
     response = client.models.generate_content(
         model=MODEL_NAME,
@@ -425,6 +429,62 @@ def generate_single_procedure(
     return steps
 
 
+def build_refinement_prompt(
+    sample: ExampleSample, previous_steps: List[Step], validation_errors: List[str]
+) -> str:
+    """
+    Build refinement prompt using previous output and validation errors
+
+    Args:
+        sample: Original sample
+        previous_steps: Previous generation output
+        validation_errors: List of validation error messages
+
+    Returns:
+        Refinement prompt text
+    """
+    lines = []
+
+    # System context
+    lines.append("あなたは生命科学実験の専門家です。")
+    lines.append("以下の実験手順を検証したところ、いくつかのエラーが見つかりました。")
+    lines.append("前回生成した手順を基に、エラーを修正した手順を生成してください。")
+    lines.append("")
+
+    # Original instruction
+    lines.append(f"【元の実験指示】\n{sample.input.instruction}")
+    lines.append("")
+
+    # Previous output
+    lines.append("【前回生成した手順】")
+    for step in previous_steps:
+        lines.append(f"{step.id}. {step.text}")
+    lines.append("")
+
+    # Validation errors
+    lines.append("【検証エラー】")
+    for error in validation_errors:
+        lines.append(f"- {error}")
+    lines.append("")
+
+    # Instructions for refinement
+    lines.append("【修正の指示】")
+    lines.append("以下の制約を厳守して手順を修正してください：")
+    lines.append(f"1. 手順数は最大{MAX_STEPS}ステップ")
+    lines.append(f"2. 各ステップは{MAX_SENTENCES_PER_STEP}文以下で簡潔に記述")
+    lines.append("3. ステップIDは1から昇順の連番")
+    lines.append("")
+    lines.append("【修正方法のヒント】")
+    lines.append("- 文数が多いステップは、複数の文を1つにまとめるか、冗長な説明を削除してください")
+    lines.append("- 同様の操作は統合し、重複を避けてください")
+    lines.append("- 実験の本質的な情報（温度、時間、濃度など）は必ず保持してください")
+    lines.append("- 必要に応じて、詳細な説明を簡潔な表現に置き換えてください")
+    lines.append("")
+    lines.append("修正した手順をJSON形式で出力してください。")
+
+    return "\n".join(lines)
+
+
 def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
     """Generate experimental procedures using Gemini API with validation and retry"""
     client = genai.Client(api_key=api_key)
@@ -435,11 +495,15 @@ def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
 
     for sm in tqdm(samples, desc="Generating procedures (Gemini)"):
         steps = []
+        previous_steps = None
+        validation_errors = None
 
         # Try up to MAX_RETRIES times
         for attempt in range(MAX_RETRIES):
             try:
-                steps = generate_single_procedure(client, sm, schema, retry_count=attempt)
+                steps = generate_single_procedure(
+                    client, sm, schema, retry_count=attempt, previous_steps=previous_steps, validation_errors=validation_errors
+                )
 
                 # Validate the generated steps
                 is_valid, errors = validate_procedure_steps(steps)
@@ -450,13 +514,17 @@ def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
                         logger.info(f"✅ {sm.id}: 検証成功 (試行 {attempt + 1}/{MAX_RETRIES})")
                     break
                 else:
-                    # Validation failed
+                    # Validation failed - save for next retry
                     error_msg = "; ".join(errors)
                     logger.warning(f"⚠️ {sm.id}: 検証失敗 (試行 {attempt + 1}/{MAX_RETRIES}): {error_msg}")
 
+                    # Save current output and errors for refinement
+                    previous_steps = steps
+                    validation_errors = errors
+
                     if attempt < MAX_RETRIES - 1:
-                        # Retry with updated prompt
-                        logger.info(f"🔄 {sm.id}: リトライ中...")
+                        # Retry with refinement prompt
+                        logger.info(f"🔄 {sm.id}: 前回の出力を基に修正を試みます...")
                         time.sleep(1)  # Brief pause before retry
                     else:
                         # Max retries reached
@@ -468,6 +536,7 @@ def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
                 if attempt < MAX_RETRIES - 1:
                     logger.info(f"🔄 {sm.id}: リトライ中...")
                     time.sleep(1)
+                    # Don't update previous_steps on exception - retry from scratch or use last valid attempt
                 else:
                     logger.error(f"❌ {sm.id}: 最大試行回数に到達。空の結果を返します")
                     steps = []
