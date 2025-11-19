@@ -1,0 +1,20 @@
+[
+  {
+    "sample_id": "public_test_1",
+    "ref_id": 1,
+    "ref_text": "JIS K 6251:2017（加硫ゴム及び熱可塑性ゴム－引張特性の求め方） https://kikakurui.com/k6/K6251-2017-01.html",
+    "url": "https://kikakurui.com/k6/K6251-2017-01.html",
+    "content_length": 8016,
+    "filepath": "outputs/reference_fetch/20251119_144712/ref_public_test_1_ref1.md",
+    "success": true
+  },
+  {
+    "sample_id": "public_test_1",
+    "ref_id": 2,
+    "ref_text": "JIS K 6250:2019（ゴム－物理試験方法通則：標準温湿度 等） https://webdesk.jsa.or.jp/preview/pre_jis_k_06250_000_000_2019_j_ed10_ch.pdf",
+    "url": "https://webdesk.jsa.or.jp/preview/pre_jis_k_06250_000_000_2019_j_ed10_ch.pdf",
+    "content_length": 7891,
+    "filepath": "outputs/reference_fetch/20251119_144712/ref_public_test_1_ref2.md",
+    "success": true
+  }
+]
