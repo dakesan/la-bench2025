@@ -12,7 +12,7 @@ Features:
     - External prompt templates support
     - Web content fetching for references
     - Enhanced prompt with safety alignment and quality guidelines
-    - Google Gemini 2.5 Pro API
+    - Google Gemini 3 Pro API
 """
 
 import os
