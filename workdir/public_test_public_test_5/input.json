@@ -1,0 +1,82 @@
+{
+  "id": "public_test_5",
+  "instruction": "Phi29 DNA Polymerase［出典1］によるRolling Circle Amplification（RCA）反応液の還元剤依存性を検討する。標準条件から、DTT（0、0.5、1、2、4 mM）、2ME（3.5、7、14、28 mM）、TCEP（0.5、1、2、4 mM）を用いる条件に変更して実験を行う。RCAの伸長時間は0.5、1、2時間とする。酵素・プライマー・鋳型を除いたネガティブコントロールは、標準還元剤条件に対して各伸長時間ごとに設定する。",
+  "mandatory_objects": [
+    "10 U/µL Phi29 DNA Polymerase（NEB M0269L）（−20 °C保存）［出典1］",
+    "10 mM each dNTP mix（−20 °C保存）",
+    "20 mg/mL リコンビナントアルブミン（−20 °C保存）",
+    "1 M Tris-HCl（pH 7.5）",
+    "500 mM MgCl₂",
+    "1 M (NH₄)₂SO₄",
+    "100 mM DTT（小分け、−20 °C保存）",
+    "β-mercaptoethanol（β-ME）（4 °C、遮光保存）",
+    "0.5 M TCEP（小分け、−20 °C保存）",
+    "10 nM 環状ssDNA（鋳型、378 nt、BseGIに認識されるヘアピン配列を含む）［出典2］",
+    "修飾オリゴDNAプライマー（100 µMストック；鋳型の特定領域に相補；3’末端のバックボーン2箇所にホスホロチオエート修飾）",
+    "滅菌水",
+    "アガロースゲル電気泳動システム",
+    "1.5% アガロースゲル（事前に作成済）［出典2］",
+    "電気泳動用Buffer（0.5× TBE）",
+    "DNA Ladder（0.1–10 kb、広範囲用）",
+    "6× Loading dye（DNA用）",
+    "SYBR Green II (10000×)",
+    "青色光源を備えたゲル撮影装置（SYBR Green II対応）",
+    "10 U/µL BseGI［出典3］",
+    "10× Tango buffer［出典3］"
+  ],
+  "source_protocol_steps": [
+    {
+      "id": 1,
+      "text": "RCA反応液を氷上で以下の条件で調製する：50 mM Tris-HCl、10 mM MgCl₂、10 mM (NH₄)₂SO₄、4 mM DTT、0.1 mg/mL リコンビナントアルブミン、0.2 mM each dNTP、100 nM プライマー、1 nM 環状ssDNA、Phi29 DNA Polymerase 10 Uを含むように調製し、最終容量を20 µLとする。プライマー、鋳型、Phi29酵素をそれぞれ抜いたコントロールも同様に準備する。"
+    },
+    {
+      "id": 2,
+      "text": "ピペッティングで穏やかに混合し、スピンダウンする。"
+    },
+    {
+      "id": 3,
+      "text": "30 °Cで2時間インキュベートしてRCA反応を進行させる。"
+    },
+    {
+      "id": 4,
+      "text": "65 °Cで10分間加熱し、Phi29 DNA Polymeraseを熱失活させ反応を停止する。"
+    },
+    {
+      "id": 5,
+      "text": "得られたRCA産物をよく撹拌し、20 µL中の5 µLを以下のように希釈する：増幅産物 5 µL、10× Tango buffer 2 µL、滅菌水 17 µL。残りの増幅産物は −20 °Cで保存する。"
+    },
+    {
+      "id": 6,
+      "text": "ボルテックスで撹拌後スピンダウンし、10 U/µL BseGIを1 µL加える。55 °Cで16 時間インキュベートし、消化反応を行う。［出典2］"
+    },
+    {
+      "id": 7,
+      "text": "反応液10 µLを6× Loading dye 2 µLと混合し、DNA Ladderとともに1.5% アガロースゲルで100 V・1 時間電気泳動する。残りの消化産物は −20 °Cで保存する。"
+    },
+    {
+      "id": 8,
+      "text": "電気泳動後、SYBR Green IIで染色し、約380 bp付近にバンドが確認できることを確かめる。"
+    }
+  ],
+  "expected_final_states": [
+    "DTTを含まない 10× Phi29 Reaction Buffer（DTT−）が調製されている。組成：500 mM Tris-HCl、100 mM MgCl₂、100 mM (NH₄)₂SO₄。",
+    "RCA産物の残余（約 15 µL／サンプル）が −20 °Cで保存されている。",
+    "制限酵素消化産物の残余（約 10 µL／サンプル）が −20 °Cで保存されている。",
+    "電気泳動画像において、BseGI消化後のバンドパターン（成功時は380 bp程度）が確認できる。［出典2］",
+    "電気泳動画像において、DTT（0、0.5、1、2、4 mM）、β-ME（3.5、7、14、28 mM）、TCEP（0.5、1、2、4 mM）の場合のPhi29の活性を確認できる。"
+  ],
+  "references": [
+    {
+      "id": 1,
+      "text": "NEB Phi29 DNA Polymerase https://www.neb.com/ja-jp/products/m0269-phi29-dna-polymerase"
+    },
+    {
+      "id": 2,
+      "text": "Cosimo Ducani, Giulio Bernardinelli, Björn Högberg, Rolling circle replication requires single-stranded DNA binding protein to avoid termination and production of double-stranded DNA, Nucleic Acids Research, 42(16), 2014, 10596–10604. DOI: 10.1093/nar/gku737 https://doi.org/10.1093/nar/gku737"
+    },
+    {
+      "id": 3,
+      "text": "Thermo Scientific BseGI Product Information https://documents.thermofisher.com/TFS-Assets/LSG/manuals/MAN0012212_BseGI_BtsCI_10_UuL_500U_UG.pdf"
+    }
+  ]
+}

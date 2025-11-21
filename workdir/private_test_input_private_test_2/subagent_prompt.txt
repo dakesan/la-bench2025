@@ -1,0 +1,188 @@
+以下のLA-Bench形式の実験データから、詳細な実験手順を生成してください。
+
+## 入力データ
+
+### Instruction
+EMSA [出典1]により、RNA 修飾酵素 ExpA(10-80 pmol の段階希釈 4 系列、および酵素コントロール)と tRNA 2 種(Ala tRNA または Leu tRNA 各 20 pmol、および ExpA 80 pmol 系列に対する基質コントロール)との結合を評価する。反応条件は 37 °C で 1 時間、反応スケールは 10 µL とし、反応液の終濃度組成は 50 mM HEPES–KOH pH 7.5、5 mM Mg(OAc)₂、100 mM KCl、1 mM spermine、1 mM DTT、12% (v/v) グリセロールとする。6% 非変性ポリアクリルアミドゲル(ランニングバッファー:50 mM HEPES–KOH pH 7.5、5 mM Mg(OAc)₂、1 mM DTT)で 4 °C で電気泳動し、まず SYBR Safe で tRNA を検出し、続いて CBB 染色で酵素を染色する。
+
+### Mandatory Objects
+- ExpA(20 µM ストック、酵素希釈バッファー中)
+- tRNA(10 µM ストック)
+- 1 M HEPES–KOH (pH 7.5) ストック(4 °C 保存)
+- 4 M KCl ストック(室温保存)
+- 1 M Mg(OAc)₂ ストック(室温保存)
+- 100 mM spermine ストック(–20 °C 保存)
+- 1 M DTT ストック(–20 °C、遮光保存)
+- 酵素希釈バッファー [50 mM HEPES–KOH pH 7.5、200 mM KCl、10 mM Mg(OAc)₂、1 mM DTT、30% (v/v) グリセロール]
+- 6% 非変性ポリアクリルアミドゲル(アクリルアミド:ビス = 29:1、プロトコル外で作成済)
+- 電気泳動装置
+- ゲル撮影装置(青色光源蛍光および白色光源対応)
+- 冷蔵チャンバー(4 °C、庫内用電源コンセント付)
+- SYBR Safe DNA Gel Stain (10,000× stock)
+- CBB Stain One
+
+### Source Protocol Steps
+1. 酵素と基質を反応溶液中で 37 °C で 1 時間インキュベートする(標準反応スケール:10 µL)。反応後のサンプルは氷上操作。
+2. 速やかに反応物を冷蔵チャンバー内で、6% 非変性ゲルを用いて電気泳動(150Vで1時間)する。このとき、結合に影響する恐れのある色素は入れない。見えにくいため注意する。
+3. SYBR Safe で RNA を染色し、青色光源で蛍光画像を撮像する。
+4. CBB でタンパク質を染色し、白色光源で撮像する。
+5. 両画像から酵素濃度依存的な RNA のバンドシフトを解析する。
+
+### Expected Final States
+- 実験指示にある反応溶液(総計 11 系列:酵素なし・基質なしのコントロール 3 系列 + 酵素段階希釈 4 系列 × tRNA 2 種の計 8 系列)が正しく調製され、全量が使用されている。調製時の終濃度組成は 50 mM HEPES–KOH pH 7.5、5 mM Mg(OAc)₂、100 mM KCl、1 mM spermine、1 mM DTT、12% グリセロール、ExpA 0-80 pmol、tRNA 0 または 20 pmol になっている。
+- 反応溶液 11 系列の 6% 非変性ゲル電気泳動後、SYBR Safe のみで染色された RNA 可視化画像が保存されている。
+- 同じ 11 系列のゲルをさらに CBB で染色し、タンパク質可視化画像が保存されている。
+
+### References
+1. Sakai, Y. et al. Dual pathways of tRNA hydroxylation ensure efficient translation. Nat. Commun. 10, 1, 2858 (2019). https://www.nature.com/articles/s41467-019-10750-8 (取得不可)
+2. Thermo Fisher Scientific. SYBR Safe DNA Gel Stain User Guide (MAN0002338) (部分的情報のみ)
+3. Nacalai Tesque. CBB Stain One (Ready To Use) Product No.04543 (取得済)
+
+## Reference Materials
+
+### SYBR Safe Protocol (from ref_2.md)
+- Stock concentration: 10,000× concentrate
+- Recommended dilution: 1:10,000 (for 1× working solution)
+- Post-staining method: Incubate gel in SYBR Safe solution after electrophoresis
+- Visualization: Blue light transilluminator
+- Compatible with RNA detection
+
+### CBB Stain One Protocol (from ref_3.md)
+- Ready to use(調製不要)
+- 染色: 60分間室温で染色
+- 脱色: 精製水でゲルを脱色(バンドは数十分で確認可能)
+- 精製水は数回交換推奨
+- メタノール・酢酸の使用は推奨されない
+- ng レベルのタンパク質を検出可能
+
+## 重要な実験設計の詳細
+
+### 11反応系列の内訳
+1. Enzyme control (ExpA 0 pmol, tRNA 0 pmol)
+2. Substrate control for Ala tRNA (ExpA 0 pmol, Ala tRNA 20 pmol)
+3. Substrate control for Leu tRNA (ExpA 0 pmol, Leu tRNA 20 pmol)
+4. Ala tRNA + ExpA 10 pmol
+5. Ala tRNA + ExpA 20 pmol
+6. Ala tRNA + ExpA 40 pmol
+7. Ala tRNA + ExpA 80 pmol
+8. Leu tRNA + ExpA 10 pmol
+9. Leu tRNA + ExpA 20 pmol
+10. Leu tRNA + ExpA 40 pmol
+11. Leu tRNA + ExpA 80 pmol
+
+### 容量計算の重要な考慮点
+- 反応液終容量: 10 µL
+- ExpA stock: 20 µM → 必要量は 10, 20, 40, 80 pmol
+  - 10 pmol = 0.5 µL
+  - 20 pmol = 1.0 µL
+  - 40 pmol = 2.0 µL
+  - 80 pmol = 4.0 µL
+- tRNA stock: 10 µM → 20 pmol = 2.0 µL
+- 酵素希釈バッファーに含まれるグリセロール: 30% (v/v)
+  - 終濃度12%を達成するため、酵素希釈バッファー由来のグリセロールを計算に入れる必要がある
+
+### 終濃度達成のための計算
+反応液10 µL中の終濃度:
+- 50 mM HEPES-KOH pH 7.5 → 1 M stockから 0.5 µL
+- 5 mM Mg(OAc)₂ → 1 M stockから 0.05 µL
+- 100 mM KCl → 4 M stockから 0.25 µL
+- 1 mM spermine → 100 mM stockから 0.1 µL
+- 1 mM DTT → 1 M stockから 0.01 µL
+- 12% グリセロール → 酵素希釈バッファー(30%グリセロール含有)から供給
+
+### ローディングダイの禁止
+Source protocol step 2に明記: "結合に影響する恐れのある色素は入れない"
+→ ローディングダイを添加せずに電気泳動を実施
+
+### 染色の順序
+1. まずSYBR Safeで染色 → RNA検出画像を取得
+2. その後CBBで染色 → タンパク質検出画像を取得
+(SYBR Safe画像取得後にCBB染色を行う)
+
+## 出力要件
+
+以下の形式でJSON配列として出力してください:
+
+```json
+[
+  {"id": 1, "text": "First step with quantitative details"},
+  {"id": 2, "text": "Second step with quantitative details"},
+  ...
+]
+```
+
+## 制約条件
+
+- **最大50ステップ**
+- **各ステップ最大10文**
+- **ステップIDは1から始まる連番**
+- **各ステップは独立して理解可能であること**
+
+## コア要件
+
+### 1. 数値の明示化(Quantitative Specifications)
+
+全ての実験条件に定量的な仕様を含める:
+- **温度**: 許容範囲付き(例: 23.0 ± 0.2 °C)
+- **容量**: 具体値と許容範囲(例: 100 µL ± 2 µL)
+- **濃度**: モル濃度または希釈比(例: 1 mM, 1:100希釈)
+- **時間**: 反応/培養時間(例: 30 min ± 2 min)
+- **その他物理量**: pH, 湿度, 光条件
+
+❌ 避けるべき曖昧な表現: "適量", "適切な温度", "室温", "十分な時間", "必要に応じて"
+
+### 2. 完全な実験デザイン(Complete Experimental Design)
+
+- 全ての必須実験条件を含む
+- コントロール設定(ネガティブ/ポジティブ)
+- サンプルサイズ(n ≥ 3推奨) → 今回は11系列
+- 再現実験と技術的反復の区別
+- 適切なランダム化手順
+
+### 3. 論理的な時系列構成(Logical Temporal Ordering)
+
+#### 3.1 実験前準備
+必ず準備ステップを含める:
+- 機器の予熱/冷却
+- 試薬の平衡化
+- 機器の校正
+- 作業空間の準備
+
+#### 3.2 試薬調製
+使用前に試薬を準備:
+- マスターミックスの調製
+- 希釈液の準備
+- 標準液の調製
+
+#### 3.3 論理的な操作順序
+以下の原則に従う:
+1. 温度依存操作前に機器設定
+2. 待機時間を有効活用
+3. 交差汚染の防止
+4. 時間的に重要な操作は連続配置
+5. 危険な操作前に適切な保護措置
+
+### 4. 再現性の担保(Reproducibility)
+
+- マスターミックス使用でピペット誤差削減
+- 標準化された手順
+- トレーサビリティ(ロット番号、機器、実施日の記録方法)
+- 品質管理(ポジティブ/ネガティブコントロール)
+
+### 5. 安全性への配慮
+
+- 適切な保護具(PPE)の明示
+- 危険源の特定と対策
+- 緊急時対応手順
+- 廃棄物処理方法
+
+## 推奨される手順構造
+
+1. **実験前準備**: 機器設定、試薬平衡化、作業空間準備
+2. **試薬調製**: マスターミックス、希釈液、標準液
+3. **サンプル処理**: 実験操作
+4. **培養/反応**: 時間依存反応
+5. **測定/検出**: データ取得
+6. **後処理**: データ解析、サンプル保管、清掃
+
+JSONのみを出力し、説明文は含めないでください。

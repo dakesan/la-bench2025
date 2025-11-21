@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "text": "Prepare ice bucket and chill a microcentrifuge tube rack on ice. Thaw CellAmp Lysis Buffer II, DNase I for Direct RNA Prep, Stop Solution, 5× CellAmp Buffer II, PrimeScript RT Enzyme Mix, RT Primer Mix, and RNase Free H2O at room temperature (23 ± 2°C) or on ice. Ensure all reagents are thoroughly mixed after thawing. Wear gloves and mask to prevent RNase contamination throughout the experiment."
+  },
+  {
+    "id": 2,
+    "text": "Prepare Lysis solution on ice in a microcentrifuge tube: mix 672 μL of CellAmp Lysis Buffer II and 28 μL of DNase I for Direct RNA Prep for a total volume of 700 μL (sufficient for 14 reactions with 50 μL per reaction). This preparation includes 14 wells (12 from plate_1 and 2 from plate_2). Mix gently by pipetting. Keep on ice until use."
+  },
+  {
+    "id": 3,
+    "text": "For plate_1 (96-well plate containing 12 wells of cultured cells): Using a vacuum aspirator or micropipette, aspirate and remove the culture medium from all 12 wells as completely as possible without disturbing the adherent cells. Work quickly to prevent cells from drying."
+  },
+  {
+    "id": 4,
+    "text": "Add 125 μL of CellAmp Washing Buffer to each of the 12 wells in plate_1 to wash the cells. Gently pipette up and down 2-3 times to ensure thorough washing and removal of residual culture medium components."
+  },
+  {
+    "id": 5,
+    "text": "Aspirate and remove the CellAmp Washing Buffer from all 12 wells in plate_1 as completely as possible. Ensure minimal residual buffer remains to avoid dilution of the subsequent Lysis solution."
+  },
+  {
+    "id": 6,
+    "text": "Add 50 μL of the prepared Lysis solution to each of the 12 wells in plate_1. Incubate the plate at room temperature (23 ± 2°C) for 5 minutes to lyse the cells and digest genomic DNA. Ensure the plate remains stationary during incubation."
+  },
+  {
+    "id": 7,
+    "text": "After the 5-minute incubation, add 2.5 μL of Stop Solution to each of the 12 wells in plate_1 to inactivate the DNase I. Immediately pipette up and down 5 times in each well to mix thoroughly and ensure complete inactivation. The final lysate volume in each well is 52.5 μL."
+  },
+  {
+    "id": 8,
+    "text": "For plate_2 (96-well plate containing 2 wells of cultured cells): Using a vacuum aspirator or micropipette, aspirate and remove the culture medium from the 2 wells as completely as possible without disturbing the adherent cells. Work quickly to prevent cells from drying."
+  },
+  {
+    "id": 9,
+    "text": "Add 125 μL of CellAmp Washing Buffer to each of the 2 wells in plate_2 to wash the cells. Gently pipette up and down 2-3 times to ensure thorough washing and removal of residual culture medium components."
+  },
+  {
+    "id": 10,
+    "text": "Aspirate and remove the CellAmp Washing Buffer from the 2 wells in plate_2 as completely as possible. Ensure minimal residual buffer remains to avoid dilution of the subsequent Lysis solution."
+  },
+  {
+    "id": 11,
+    "text": "Add 50 μL of the prepared Lysis solution to each of the 2 wells in plate_2. Incubate the plate at room temperature (23 ± 2°C) for 5 minutes to lyse the cells and digest genomic DNA. Ensure the plate remains stationary during incubation."
+  },
+  {
+    "id": 12,
+    "text": "After the 5-minute incubation, add 2.5 μL of Stop Solution to each of the 2 wells in plate_2 to inactivate the DNase I. Immediately pipette up and down 5 times in each well to mix thoroughly and ensure complete inactivation. The final lysate volume in each well is 52.5 μL."
+  },
+  {
+    "id": 13,
+    "text": "Place both plate_1 and plate_2 on ice immediately after lysate preparation. Keep the plates on ice to preserve RNA integrity. The lysates remain in the wells and will be used directly for RT reactions."
+  },
+  {
+    "id": 14,
+    "text": "Prepare RT Master Mix on ice in a microcentrifuge tube: for 38 reactions with 10% excess (total 42 reactions), mix 168 μL of 5× CellAmp Buffer II, 42 μL of PrimeScript RT Enzyme Mix, 42 μL of RT Primer Mix, and 504 μL of RNase Free H2O for a total volume of 756 μL. Mix thoroughly by gentle pipetting. Keep on ice."
+  },
+  {
+    "id": 15,
+    "text": "Label 38 PCR tubes (0.2 mL) with appropriate identifiers: 24 tubes for plate_1 (12 wells × 2 genes: A and B) and 14 tubes for plate_2 (2 wells × 7 genes: A, B, C, D, E, F, and G). Arrange tubes in a chilled rack on ice."
+  },
+  {
+    "id": 16,
+    "text": "Dispense 18 μL of RT Master Mix into each of the 38 labeled PCR tubes using a calibrated micropipette. Work on ice and use a new pipette tip for each aliquot to prevent cross-contamination. Keep tubes on ice."
+  },
+  {
+    "id": 17,
+    "text": "Transfer 2 μL of cell lysate from each well in plate_1 and plate_2 directly to the corresponding labeled PCR tubes containing 18 μL RT Master Mix. For plate_1, transfer lysate from each of the 12 wells to 2 tubes each (one for gene A and one for gene B). For plate_2, transfer lysate from each of the 2 wells to 7 tubes each (one for each gene A-G). Use a new pipette tip for each transfer to prevent cross-contamination. Mix gently by pipetting up and down 2-3 times. The final RT reaction volume in each tube is 20 μL. Keep tubes on ice until ready for thermal cycling."
+  },
+  {
+    "id": 18,
+    "text": "Place the 38 PCR tubes into a thermal cycler (e.g., compatible with 0.2 mL tubes or a 96-well thermal cycler using a tube strip holder). Set the thermal cycler program: 37°C for 30 minutes (reverse transcription), 85°C for 5 seconds (enzyme inactivation), then hold at 4°C. Start the program. The RT reaction takes approximately 35 minutes."
+  },
+  {
+    "id": 19,
+    "text": "While the RT reaction is running, prepare qPCR Master Mix for gene A on ice. For 26 reactions (12 from plate_1 + 2 from plate_2) with 10% excess (total 29 reactions), mix 362.5 μL of TB Green Fast qPCR Mix (2×), 29 μL of gene A PCR Forward Primer (10 μM), 29 μL of gene A PCR Reverse Primer (10 μM), and 188.5 μL of sterile purified water (RNase Free H2O) for a total volume of 609 μL (21 μL per reaction × 29 reactions). Mix thoroughly and keep on ice protected from light."
+  },
+  {
+    "id": 20,
+    "text": "Prepare qPCR Master Mix for gene B on ice. For 26 reactions (12 from plate_1 + 2 from plate_2) with 10% excess (total 29 reactions), mix 362.5 μL of TB Green Fast qPCR Mix (2×), 29 μL of gene B PCR Forward Primer (10 μM), 29 μL of gene B PCR Reverse Primer (10 μM), and 188.5 μL of sterile purified water for a total volume of 609 μL. Mix thoroughly and keep on ice protected from light."
+  },
+  {
+    "id": 21,
+    "text": "Prepare qPCR Master Mix for gene C on ice. For 2 reactions (from plate_2 only) with 10% excess (total 3 reactions), mix 37.5 μL of TB Green Fast qPCR Mix (2×), 3 μL of gene C PCR Forward Primer (10 μM), 3 μL of gene C PCR Reverse Primer (10 μM), and 19.5 μL of sterile purified water for a total volume of 63 μL (21 μL per reaction × 3 reactions). Mix thoroughly and keep on ice protected from light."
+  },
+  {
+    "id": 22,
+    "text": "Prepare qPCR Master Mix for gene D on ice. For 2 reactions (from plate_2 only) with 10% excess (total 3 reactions), mix 37.5 μL of TB Green Fast qPCR Mix (2×), 3 μL of gene D PCR Forward Primer (10 μM), 3 μL of gene D PCR Reverse Primer (10 μM), and 19.5 μL of sterile purified water for a total volume of 63 μL. Mix thoroughly and keep on ice protected from light."
+  },
+  {
+    "id": 23,
+    "text": "Prepare qPCR Master Mix for gene E on ice. For 2 reactions (from plate_2 only) with 10% excess (total 3 reactions), mix 37.5 μL of TB Green Fast qPCR Mix (2×), 3 μL of gene E PCR Forward Primer (10 μM), 3 μL of gene E PCR Reverse Primer (10 μM), and 19.5 μL of sterile purified water for a total volume of 63 μL. Mix thoroughly and keep on ice protected from light."
+  },
+  {
+    "id": 24,
+    "text": "Prepare qPCR Master Mix for gene F on ice. For 2 reactions (from plate_2 only) with 10% excess (total 3 reactions), mix 37.5 μL of TB Green Fast qPCR Mix (2×), 3 μL of gene F PCR Forward Primer (10 μM), 3 μL of gene F PCR Reverse Primer (10 μM), and 19.5 μL of sterile purified water for a total volume of 63 μL. Mix thoroughly and keep on ice protected from light."
+  },
+  {
+    "id": 25,
+    "text": "Prepare qPCR Master Mix for gene G on ice. For 2 reactions (from plate_2 only) with 10% excess (total 3 reactions), mix 37.5 μL of TB Green Fast qPCR Mix (2×), 3 μL of gene G PCR Forward Primer (10 μM), 3 μL of gene G PCR Reverse Primer (10 μM), and 19.5 μL of sterile purified water for a total volume of 63 μL. Mix thoroughly and keep on ice protected from light."
+  },
+  {
+    "id": 26,
+    "text": "After the RT reaction is complete (thermal cycler has reached the 4°C hold step), briefly centrifuge the 38 RT reaction tubes at 1,000 × g for 5 seconds to collect condensation. Place tubes on ice."
+  },
+  {
+    "id": 27,
+    "text": "Prepare a 96-well PCR plate for qPCR reactions. Label the plate to indicate the gene target and sample origin for each well. Use a layout that organizes samples logically (e.g., group by gene or by sample well)."
+  },
+  {
+    "id": 28,
+    "text": "Dispense 21 μL of the appropriate qPCR Master Mix into each well of the 96-well PCR plate according to the plate layout. Use gene A Master Mix for 26 wells (12 from plate_1 + 2 from plate_2), gene B Master Mix for 26 wells, and gene C, D, E, F, G Master Mixes for 2 wells each (all from plate_2). Work on ice and protect from light."
+  },
+  {
+    "id": 29,
+    "text": "Add 4 μL of the corresponding RT reaction product to each well containing 21 μL of qPCR Master Mix. Match the RT tube identifier with the well layout to ensure correct pairing. Use a new pipette tip for each transfer. Mix by gentle pipetting up and down 2-3 times. The final qPCR reaction volume in each well is 25 μL (21 μL Master Mix + 4 μL RT product)."
+  },
+  {
+    "id": 30,
+    "text": "Seal the 96-well PCR plate with an optical adhesive seal compatible with the LightCycler 96 System. Ensure the seal is applied evenly and completely to prevent evaporation and cross-contamination. Gently press down on each well to ensure a tight seal."
+  },
+  {
+    "id": 31,
+    "text": "Briefly centrifuge the sealed 96-well PCR plate at 1,000 × g for 10 seconds to collect all liquid at the bottom of the wells and remove any air bubbles. Inspect the plate to confirm all wells contain the expected volume and no bubbles are visible."
+  },
+  {
+    "id": 32,
+    "text": "Place the sealed 96-well PCR plate into the LightCycler 96 System. Set up the qPCR program according to the TB Green Fast qPCR Mix protocol: initial denaturation at 95°C for 30 seconds (1 cycle), followed by 40 cycles of 95°C for 5 seconds and 60°C for 10 seconds with fluorescence acquisition. Include a melting curve analysis step (dissociation curve) after the amplification cycles to verify product specificity."
+  },
+  {
+    "id": 33,
+    "text": "Define the plate layout in the LightCycler 96 software, specifying the gene target, sample identifier, and any replicates for each well. Assign appropriate sample types (unknown, standard, negative control) as needed. Set the detection format to TB Green (SYBR Green) and configure the analysis settings."
+  },
+  {
+    "id": 34,
+    "text": "Start the qPCR run on the LightCycler 96 System. The run will take approximately 40-50 minutes depending on the number of cycles and the melting curve protocol. Monitor the run to ensure proper execution."
+  },
+  {
+    "id": 35,
+    "text": "After the qPCR run is complete, review the amplification curves and melting curves for all 38 reactions in the LightCycler 96 software. Verify that the curves show appropriate exponential amplification and that the melting temperature (Tm) values are consistent with the expected product size and sequence. Export the Cq (quantification cycle) values and melting curve data for further analysis. The prepared PCR plate is now ready for gene expression quantification."
+  }
+]
