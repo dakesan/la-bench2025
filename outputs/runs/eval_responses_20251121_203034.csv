@@ -1,0 +1,11 @@
+﻿id,general_score,specific_score,total_score,notes
+private_test_1,5.0,0.0,5.0,
+private_test_10,5.0,0.0,5.0,
+private_test_2,5.0,0.0,5.0,
+private_test_3,5.0,0.0,5.0,
+private_test_4,5.0,0.0,5.0,
+private_test_5,5.0,0.0,5.0,
+private_test_6,5.0,0.0,5.0,
+private_test_7,5.0,0.0,5.0,
+private_test_8,2.0,0.0,2.0,具体的な実験条件や手順の詳細が省略されているため、実験の再現性や実施可能性に欠ける。期待される最終状態の確認や結果の取り扱いについても記載がない。
+private_test_9,5.0,0.0,5.0,

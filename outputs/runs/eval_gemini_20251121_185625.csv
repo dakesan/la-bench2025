@@ -1,0 +1,11 @@
+﻿id,general_score,specific_score,total_score,notes
+private_test_1,5.0,0.0,5.0,
+private_test_10,3.5,3.5,7.0,MTT溶液除去に関する手順矛盾は、キットのプロトコルと異なるため、結果の信頼性に影響を及ぼす可能性があります。この点を修正すれば、非常に優れたプロトコルとなります。
+private_test_2,1.0,0.0,1.0,
+private_test_3,3.0,0.0,3.0,
+private_test_4,5.0,0.0,5.0,
+private_test_5,5.0,0.0,5.0,specific_criteriaが「なし」のため、specific_scoreは0点としました。
+private_test_6,5.0,5.0,10.0,
+private_test_7,5.0,0.0,5.0,
+private_test_8,5.0,5.0,10.0,
+private_test_9,5.0,0.0,5.0,
