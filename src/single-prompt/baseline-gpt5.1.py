@@ -51,21 +51,13 @@ from tqdm.auto import tqdm
 # Logging
 import logging
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s",
-    datefmt="%H:%M:%S"
-)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s", datefmt="%H:%M:%S")
 logger = logging.getLogger(__name__)
 
 # Import prompt builder
 try:
-    from prompt_builder import (
-        build_system_prompt,
-        build_user_prompt,
-        Step as PromptStep,
-        ReferenceEntry as PromptRef
-    )
+    from prompt_builder import build_system_prompt, build_user_prompt, Step as PromptStep, ReferenceEntry as PromptRef
+
     PROMPT_BUILDER_AVAILABLE = True
 except ImportError:
     PROMPT_BUILDER_AVAILABLE = False
@@ -79,7 +71,7 @@ except ImportError:
 # Model settings (Responses API)
 MODEL_NAME = "gpt-5.1"
 REASONING_EFFORT = "medium"  # none, minimal, low, medium, high
-MAX_OUTPUT_TOKENS = 16384  # Max tokens for Responses API (GPT-5.1 supports up to 128k)
+MAX_OUTPUT_TOKENS = 30000  # Max tokens for Responses API (GPT-5.1 supports up to 128k)
 
 # Judge model settings
 JUDGE_MODEL = "gpt-4.1-mini"
@@ -87,11 +79,11 @@ JUDGE_TEMPERATURE = 0.2
 JUDGE_MAX_TOKENS = 2048
 
 # Input/Output paths
-JSONL_PATH = "data/public_test.jsonl"
+JSONL_PATH = "data/private_test_input.jsonl"
 OUTPUT_DIR = Path("./outputs/runs")
 
 # Prompt paths
-SYSTEM_PROMPT_PATH = "prompts/system_prompt.md"
+SYSTEM_PROMPT_PATH = "prompts/system_prompt_v3.md"
 USER_PROMPT_TEMPLATE_PATH = "prompts/user_prompt_template.md"
 
 # Web fetching settings
@@ -298,7 +290,7 @@ def build_input_text(sample: ExampleSample) -> str:
             references=sample.input.references,
             template_path=USER_PROMPT_TEMPLATE_PATH,
             fetch_web_content=FETCH_WEB_CONTENT,
-            max_reference_length=MAX_REFERENCE_LENGTH
+            max_reference_length=MAX_REFERENCE_LENGTH,
         )
         # Combine system and user prompts for Responses API
         return f"{system_prompt}\n\n{user_prompt}"
@@ -351,7 +343,7 @@ def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
                 model=MODEL_NAME,
                 input=[
                     {"role": "system", "content": "あなたは生命科学実験の専門家です。"},
-                    {"role": "user", "content": input_text}
+                    {"role": "user", "content": input_text},
                 ],
                 reasoning={"effort": REASONING_EFFORT},
                 text={
@@ -370,23 +362,25 @@ def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
             if sm.id == samples[0].id:
                 logger.info(f"Response type: {type(response)}")
                 logger.info(f"Response attributes: {dir(response)}")
-                if hasattr(response, 'output_text'):
+                if hasattr(response, "output_text"):
                     logger.info(f"output_text type: {type(response.output_text)}")
-                    logger.info(f"output_text preview: {response.output_text[:200] if response.output_text else 'None'}")
-                if hasattr(response, 'output'):
+                    logger.info(
+                        f"output_text preview: {response.output_text[:200] if response.output_text else 'None'}"
+                    )
+                if hasattr(response, "output"):
                     logger.info(f"output type: {type(response.output)}")
                     logger.info(f"output length: {len(response.output) if response.output else 0}")
 
             # Try to get output text
             output_text = None
-            if hasattr(response, 'output_text') and response.output_text:
+            if hasattr(response, "output_text") and response.output_text:
                 output_text = response.output_text
-            elif hasattr(response, 'output') and response.output:
+            elif hasattr(response, "output") and response.output:
                 # Extract text from output array
                 for item in response.output:
-                    if hasattr(item, 'content'):
+                    if hasattr(item, "content"):
                         for content in item.content:
-                            if hasattr(content, 'text'):
+                            if hasattr(content, "text"):
                                 output_text = content.text
                                 break
                     if output_text:

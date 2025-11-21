@@ -1,0 +1,11 @@
+﻿id,general_score,specific_score,total_score,notes
+public_test_1,0.0,0.0,0.0,evaluation_failed
+public_test_10,0.0,0.0,0.0,evaluation_failed
+public_test_2,5.0,1.0,6.0,「粘度測定中の気泡発生などの確認」の項目では、気泡混入防止の指示はありますが、測定中に発生した気泡の確認操作や記録に関する明確な指示が不足しています。「試料準備の具体化」の項目では、試料の均一化は指示されていますが、先端切詰めコーン使用時の粒径基準に関する記載がありませんでした。「取・演算・報告が透明で再現性を担保している」の項目では、15秒で未安定時の記録と注記、および結果のばらつき確認と再測ルールは満たしていますが、「換算係数／補正曲線を用いた粘度換算」の具体的な記述と、「試験成績書にJIS番号」の記載が明示されていないため、この項目は完全には満たしていません。これらの点は、実際の実験プロトコルとしては十分許容される範囲であると考えられますが、採点基準の文言を厳密に適用しました。
+public_test_3,0.0,0.0,0.0,evaluation_failed
+public_test_4,0.0,0.0,0.0,evaluation_failed
+public_test_5,0.0,0.0,0.0,evaluation_failed
+public_test_6,0.0,0.0,0.0,evaluation_failed
+public_test_7,0.0,0.0,0.0,evaluation_failed
+public_test_8,0.0,0.0,0.0,evaluation_failed
+public_test_9,0.0,0.0,0.0,evaluation_failed

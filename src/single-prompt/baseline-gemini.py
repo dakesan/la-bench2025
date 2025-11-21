@@ -69,7 +69,7 @@ except ImportError:
 # ============================================================================
 
 # Model settings
-MODEL_NAME = "gemini-2.5-pro"
+MODEL_NAME = "gemini-3-pro-preview"
 TEMPERATURE = 1.0
 
 # Judge model settings (use Gemini Flash for faster judging)
@@ -77,11 +77,11 @@ JUDGE_MODEL = "gemini-2.5-flash"
 JUDGE_TEMPERATURE = 0.2
 
 # Input/Output paths
-JSONL_PATH = "data/public_test.jsonl"
+JSONL_PATH = "data/private_test_input.jsonl"
 OUTPUT_DIR = Path("./outputs/runs")
 
 # Prompt paths
-SYSTEM_PROMPT_PATH = "prompts/system_prompt.md"
+SYSTEM_PROMPT_PATH = "prompts/system_prompt_v3.md"
 USER_PROMPT_TEMPLATE_PATH = "prompts/user_prompt_template.md"
 
 # Web fetching settings
@@ -429,9 +429,7 @@ def generate_single_procedure(
     return steps
 
 
-def build_refinement_prompt(
-    sample: ExampleSample, previous_steps: List[Step], validation_errors: List[str]
-) -> str:
+def build_refinement_prompt(sample: ExampleSample, previous_steps: List[Step], validation_errors: List[str]) -> str:
     """
     Build refinement prompt using previous output and validation errors
 
@@ -502,7 +500,12 @@ def generate_outputs(samples: list[ExampleSample], api_key: str) -> list[dict]:
         for attempt in range(MAX_RETRIES):
             try:
                 steps = generate_single_procedure(
-                    client, sm, schema, retry_count=attempt, previous_steps=previous_steps, validation_errors=validation_errors
+                    client,
+                    sm,
+                    schema,
+                    retry_count=attempt,
+                    previous_steps=previous_steps,
+                    validation_errors=validation_errors,
                 )
 
                 # Validate the generated steps
