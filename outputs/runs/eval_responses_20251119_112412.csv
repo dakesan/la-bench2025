@@ -1,0 +1,11 @@
+﻿id,general_score,specific_score,total_score,notes
+public_test_1,5.0,5.0,10.0,
+public_test_10,5.0,5.0,10.0,
+public_test_2,5.0,5.0,10.0,
+public_test_3,5.0,5.0,10.0,
+public_test_4,5.0,4.0,9.0,-80 °C保存前に新しいマイクロチューブに組織を入れる手順は明示されていないため、その点で1点減点。全体として非常に良好な手順。
+public_test_5,5.0,3.0,8.0,マスターミックス調製（特に二次・三次マスターミックス）についての記述が見られず、反応誤差低減のための工夫が不十分に思われる。これがspecific_criteriaの4点目と5点目に該当するため、specific_scoreは3点に留まった。その他は非常に詳細かつ実験指示に忠実であり、実験の再現性が高いと評価できる。
+public_test_6,5.0,5.0,10.0,
+public_test_7,5.0,5.0,10.0,
+public_test_8,5.0,5.0,10.0,
+public_test_9,5.0,5.0,10.0,
