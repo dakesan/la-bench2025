@@ -1,0 +1,20 @@
+Loaded cached credentials.
+[ERROR] [IDEClient] Directory mismatch. Gemini CLI is running in a different location than the open workspace in the IDE. Please run the CLI from one of the following directories: /Users/oodakemac/Desktop/la-bench
+Error when talking to Gemini API Full report available at: /var/folders/wg/8x6_fzwn0_7cs3bgscnvc4940000gn/T/gemini-client-error-Turn.run-sendMessageStream-2025-11-20T06-25-32-053Z.json
+[API Error: [{
+  "error": {
+    "code": 404,
+    "message": "Requested entity was not found.",
+    "errors": [
+      {
+        "message": "Requested entity was not found.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ],
+    "status": "NOT_FOUND"
+  }
+}
+]]
+An unexpected critical error occurred:
+[object Object]

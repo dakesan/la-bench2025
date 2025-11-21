@@ -1,0 +1,100 @@
+{
+  "id": "public_test_6",
+  "instruction": "Escherichia coli由来DNA gyrase活性に対するPEG存在下での影響を評価するため、Supercoiling Assay（SCA）を実施する。標準プロトコルおよび10% PEG 4000を添加した条件の両方で、標準的な酵素濃度範囲におけるSCAを行い、比活性を比較する。PEGは100×濃度での調製が困難なため、標準プロトコルで阻害剤を添加していた容量（0.3 µL）を6 µLまで拡張して実験を行うこと。",
+  "mandatory_objects": [
+    "1 M Tris-HCl (pH 7.5)",
+    "1 M KCl",
+    "500 mM MgCl₂",
+    "100 mM DTT（−20 °C保存）",
+    "100 mM スペルミジン（−20 °C保存）",
+    "100 mM ATP（−20 °C保存）",
+    "500 mM EDTA",
+    "グリセロール",
+    "50% PEG 4000",
+    "20 mg/mL アルブミン（−20 °C保存）",
+    "5 U/µL E. coli DNA gyrase（−80 °C保存）",
+    "リラックス化pBR322（1 µg/µL, −20 °C保存）",
+    "10× GSTEB［40% (w/v) グリセロール、100 mM Tris-HCl (pH 8.0)、10 mM EDTA、0.5 mg/mL Bromophenol Blue］",
+    "クロロホルム/イソアミルアルコール（24:1 v/v）",
+    "超純水",
+    "1% アガロースゲル（別途作成済）",
+    "0.5× TBE緩衝液",
+    "10 mg/mL EtBr",
+    "ゲル撮影システム（UV蛍光対応）"
+  ],
+  "source_protocol_steps": [
+    {
+      "id": 1,
+      "text": "すべての試薬を氷上で溶解する。"
+    },
+    {
+      "id": 2,
+      "text": "5× Reaction BufferおよびDilution Bufferを必要量調製する。1× Reaction Buffer組成：35 mM Tris·HCl (pH 7.5), 24 mM KCl, 4 mM MgCl₂, 2 mM DTT, 1.8 mM spermidine, 1 mM ATP, 6.5% (w/v) glycerol, 0.1 mg/mL albumin。1× Dilution Buffer組成：50 mM Tris·HCl (pH 7.5), 100 mM KCl, 2 mM DTT, 1 mM EDTA, 50% (w/v) glycerol。"
+    },
+    {
+      "id": 3,
+      "text": "Dilution Bufferを用い、DNA gyraseの希釈系列を作成する。酵素希釈液3 µLを各反応に加えた際、最終的に以下の酵素量となるようにする：0.005, 0.01, 0.015, 0.02, 0.025, 0.03, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.5 µL（13系列）。"
+    },
+    {
+      "id": 4,
+      "text": "各サンプルが5× Reaction Buffer 6 µL、relaxed pBR322 0.5 µL、超純水 20.2 µLを含むようにマスターミックスを調製する。ただし、阻害剤を0.3 µLを超えて添加する場合は、超純水量をその分減らして反応時の全体量を一定（30 µL）に保つ。"
+    },
+    {
+      "id": 5,
+      "text": "マスターミックスを1.5 mLチューブ2本に分注し（各26.7 µL）、コントロール用とする。"
+    },
+    {
+      "id": 6,
+      "text": "阻害剤なしコントロール系列（酵素あり／なし）には、阻害剤溶媒を0.3 µLずつ添加する。"
+    },
+    {
+      "id": 7,
+      "text": "残りのマスターミックスに、100×濃度の阻害剤を26.7 µLあたり0.3 µL添加する。"
+    },
+    {
+      "id": 8,
+      "text": "ピペッティングまたは軽いボルテックスで均一に混合する。"
+    },
+    {
+      "id": 9,
+      "text": "酵素なしコントロールにDilution Buffer 3 µLを加える。"
+    },
+    {
+      "id": 10,
+      "text": "その他のサンプルに、手順3で調製した酵素希釈液3 µLをそれぞれ添加する。"
+    },
+    {
+      "id": 11,
+      "text": "即座にボルテックスで軽く混合し、37 °Cで30分間反応させる。"
+    },
+    {
+      "id": 12,
+      "text": "反応停止のため、2× GSTEB 30 µLおよびクロロホルム/イソアミルアルコール 30 µLを加える。"
+    },
+    {
+      "id": 13,
+      "text": "約5秒ボルテックス後、10,000 × gで1分間遠心する。"
+    },
+    {
+      "id": 14,
+      "text": "上層の青色水相を20 µL回収し、1% アガロースゲルにアプライする。0.5× TBE緩衝液中で90 V・90 分電気泳動する。残余サンプルは冷凍保存する。"
+    },
+    {
+      "id": 15,
+      "text": "ゲルを1 µg/mL EtBr溶液で15分染色し、水で5〜10分脱染した後、UV蛍光撮影装置で像を記録する。"
+    }
+  ],
+  "expected_final_states": [
+    "5× Reaction Buffer［35 mM Tris·HCl (pH 7.5), 24 mM KCl, 4 mM MgCl₂, 2 mM DTT, 1.8 mM spermidine, 1 mM ATP, 6.5% (w/v) glycerol, 0.1 mg/mL albumin］が十分量（調製時に180 µL以上）調製されている。",
+    "1× Dilution Buffer［50 mM Tris·HCl (pH 7.5), 100 mM KCl, 2 mM DTT, 1 mM EDTA, 50% (w/v) glycerol］が十分量（ステップ3で使用するのに必要量を満たす）調製されている。",
+    "以下の濃度系列（1/600, 1/300, 1/200, 1/150, 1/120, 1/100, 1/60, 1/30, 1/20, 1/15, 1/12, 1/10, 1/6）において、各系列の酵素溶液が十分量（希釈後に各7 µL以上）調製されている。",
+    "酵素添加量（0.005〜0.5 µLの13系列＋酵素なし1系列）の合計14系列について、PEG 4000有無の条件下で計28サンプルが調製され、GSTEB・クロロホルム/イソアミルアルコール添加後の残余が冷凍保存されている。",
+    "酵素添加量 0.005〜0.5 µLの13系列および酵素なしコントロールの合計14点について、PEG 4000の有無の2条件（計28系列）が1%アガロースゲルに20 µLずつアプライされて、電気泳動結果がゲル撮影システムに記録されている。"
+  ],
+  "references": [
+    {
+      "id": 1,
+      "text": "Inspiralis. Escherichia coli Gyrase Supercoiling Inhibition Assay Protocol v2. https://www.inspiralis.com/assets/technical-documents/E-coli-Gyrase-Supercoiling-Assay-Protocol-v2.pdf"
+    }
+  ]
+}

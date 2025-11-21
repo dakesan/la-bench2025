@@ -1,0 +1,78 @@
+[
+  {
+    "id": 1,
+    "text": "実験前準備として、以下を実施する。(1) クリーンベンチをRNase除染剤で清拭し、UV照射15分間実施してRNase汚染を防止。(2) 氷水浴を0–4 °Cで準備。(3) サーマルサイクラーを起動し、42.0 ± 0.5 °C（逆転写用）と85.0 ± 0.5 °C（失活用）に予熱設定を開始（実際の反応は後のステップで開始）。(4) 全ての試薬（CellAmp Washing Buffer、CellAmp Lysis Buffer II、DNase I、Stop Solution、5×CellAmp Buffer II、PrimeScript RT Enzyme Mix、RT Primer Mix、RNase Free H2O、TB Green Fast qPCR Mix、遺伝子A–Gの各プライマー）を冷蔵庫から取り出し、氷上で10–15分間解凍。酵素試薬は常に氷上（≤4 °C）で保管。(5) RNaseフリーの1.5 mLマイクロ遠心チューブ、0.2 mL PCRチューブ、ピペットチップ、96-well PCR用プレート（LightCycler 96対応）を準備。"
+  },
+  {
+    "id": 2,
+    "text": "14サンプル用（Plate_1: 12サンプル + Plate_2: 2サンプル）の細胞溶解液マスターミックスを調製する。ピペッティングロスを考慮して15反応分（overage factor 1.07）を調製。氷冷した1.5 mLマイクロ遠心チューブに、CellAmp Lysis Buffer IIを720 μL（48 μL/反応 × 15反応）、DNase I for Direct RNA Prepを30 μL（2 μL/反応 × 15反応）添加し、ピペッティング10回で均一に混合する。調製後、氷上に保持する。Total volume: 750 μL。この溶解液により細胞膜を破壊し、genomic DNAをDNase I分解することで、RNA特異的検出を可能にする。"
+  },
+  {
+    "id": 3,
+    "text": "Plate_1の細胞ライセート調製を開始する。96-well plate_1のサンプル培養ウェル（12箇所、例：Row A の A1–A12）から培地を200 μLピペッターで可能な限り吸引除去する。吸引はウェル壁面に沿ってチップを当て、細胞層を乱さないよう注意する。各ウェルに残存する培地は5 μL以下とする。この操作により培地中のRNaseと細胞外タンパク質を除去し、RNA分解を最小化する。"
+  },
+  {
+    "id": 4,
+    "text": "Plate_1の各サンプルウェル（A1–A12）にCellAmp Washing Bufferを125 ± 5 μLずつマルチチャンネルピペッターで添加する。プレートを手で軽く振盪（10秒間）して細胞を洗浄後、Washing Bufferを可能な限り吸引除去する（残存液 < 5 μL）。この洗浄操作により培地成分とRNase混入をさらに最小化する。"
+  },
+  {
+    "id": 5,
+    "text": "Plate_1の各サンプルウェル（A1–A12）に、Step 2で調製した溶解液マスターミックスを50 ± 1 μLずつマルチチャンネルピペッターで添加する。添加後、プレートをシールで密封し、室温（23–25 °C）で5 ± 0.5分間インキュベートする。この間にDNase Iが細胞内genomic DNAを分解し、RNA特異的な検出を可能にする。同時に、細胞溶解により細胞質および核内のmRNAが溶液中に放出される。"
+  },
+  {
+    "id": 6,
+    "text": "Plate_2のライセート調製を並行して実施する。96-well plate_2のサンプル培養ウェル（2箇所、例：Row A の A1–A2）から培地を可能な限り吸引除去し（残存液 < 5 μL）、各ウェルにCellAmp Washing Bufferを125 ± 5 μLずつ添加する。軽く振盪（10秒間）後、Washing Bufferを吸引除去する（残存液 < 5 μL）。Plate_1と同じ洗浄条件を適用することで、サンプル間の処理バイアスを最小化する。"
+  },
+  {
+    "id": 7,
+    "text": "Plate_2の各サンプルウェル（A1–A2）に、Step 2の溶解液マスターミックスを50 ± 1 μLずつ添加し、プレートをシールで密封後、室温（23–25 °C）で5 ± 0.5分間インキュベートする。Plate_1とPlate_2のインキュベーション時間が揃うよう、タイマーで管理する。この並行処理により、全14サンプルで同一の溶解条件を確保できる。"
+  },
+  {
+    "id": 8,
+    "text": "Plate_1とPlate_2のインキュベート完了後、各サンプルウェルにStop Solutionを2.5 ± 0.2 μLずつ添加し、マルチチャンネルピペッターで5回ピペッティング（吸引・排出を1回とカウント）を行う。これによりDNase I活性を完全に停止させ、RNA分解を防止する。Stop Solution添加により最終ライセート容量は約52.5 μL/ウェルとなる。ピペッティング後、細胞ライセートを個別の1.5 mLマイクロ遠心チューブ（Sample 1–14とラベル）に移し、氷上で保持する。"
+  },
+  {
+    "id": 9,
+    "text": "38反応用（Plate_1: 12サンプル × 2遺伝子 = 24反応 + Plate_2: 2サンプル × 7遺伝子 = 14反応）のRT Master Mixを調製する。ピペッティングロスを考慮して40反応分（overage factor 1.05）を調製。氷冷した1.5 mLマイクロ遠心チューブに、5×CellAmp Buffer IIを160 μL（4 μL/反応 × 40反応）、PrimeScript RT Enzyme Mixを40 μL（1 μL/反応 × 40）、RT Primer Mix（universal oligo-dT/random primers）を40 μL（1 μL/反応 × 40）、RNase Free H2Oを480 μL（12 μL/反応 × 40）の順に添加する。Total volume: 720 μL。添加後、ピペッティング10回で均一に混合し、短時間遠心（1,000 × g、5秒間）で気泡を除去し、氷上に保持する。"
+  },
+  {
+    "id": 10,
+    "text": "0.2 mL PCRチューブを38本準備し、以下のラベルを付ける：【Plate_1用24本】Sample 1 Gene A、Sample 1 Gene B、Sample 2 Gene A、Sample 2 Gene B、…、Sample 12 Gene A、Sample 12 Gene B。【Plate_2用14本】Sample 13 Gene A、Sample 13 Gene B、…、Sample 13 Gene G、Sample 14 Gene A、…、Sample 14 Gene G。各チューブにStep 9のRT Master Mixを18 ± 0.5 μLずつ分注する。8連ピペットを使用すると効率的。Master Mix分注後、チューブを氷上に保持する。"
+  },
+  {
+    "id": 11,
+    "text": "Step 8の細胞ライセート（Sample 1–14）から2.0 ± 0.1 μLずつピペッターで吸引し、対応するRT反応チューブに添加する。具体的には、Sample 1のライセート2 μLを「Sample 1 Gene A」チューブと「Sample 1 Gene B」チューブに添加、Sample 2–12も同様、Sample 13のライセート2 μLを「Sample 13 Gene A–G」の7本のチューブに添加、Sample 14も同様に7本のチューブに添加する。ライセート添加後、各チューブをキャップで密封し、短時間遠心（1,000 × g、5秒間）して液を底に集め、氷上に保持する。最終RT反応液量: 20 μL/反応（Master Mix 18 μL + ライセート 2 μL）。"
+  },
+  {
+    "id": 12,
+    "text": "全38本のRT反応チューブをサーマルサイクラーにセットし、以下の条件で逆転写反応を実施する。(1) 42.0 ± 0.5 °C、60 ± 1分間（逆転写反応、mRNAから相補的DNAへの変換）、(2) 85.0 ± 0.5 °C、5 ± 1秒間（RT酵素失活、逆転写酵素の不活性化により後続のqPCR反応への干渉を防止）、(3) 4 °C保持。反応完了後、cDNAを氷上に保持するか、-20 °Cで保存する。このcDNA（各20 μL）は遺伝子別qPCR反応の共通テンプレートとして使用する。"
+  },
+  {
+    "id": 13,
+    "text": "96-well PCR用プレート（LightCycler 96 System対応）を準備し、以下の具体的なウェル配置で38反応を配置する。【Plate_1由来24反応】Row A（A1–A12）：Sample 1–12の遺伝子A、Row B（B1–B12）：Sample 1–12の遺伝子B。【Plate_2由来14反応】Row C（C1–C2）：Sample 13–14の遺伝子A、Row D（D1–D2）：Sample 13–14の遺伝子B、Row E（E1–E2）：Sample 13–14の遺伝子C、Row F（F1–F2）：Sample 13–14の遺伝子D、Row G（G1–G2）：Sample 13–14の遺伝子E、Row H（H1–H2）：Sample 13–14の遺伝子F、Row A（A13–A14）：Sample 13–14の遺伝子G。このウェル配置をプレートマップとして記録する。"
+  },
+  {
+    "id": 14,
+    "text": "遺伝子A用qPCR Master Mixを調製する。必要反応数は14反応（Plate_1: 12反応 + Plate_2: 2反応）であるため、15反応分（overage factor 1.07）を調製する。1.5 mLマイクロ遠心チューブに、TB Green Fast qPCR Mix（2×）を150 μL（10 μL/反応 × 15反応）、遺伝子A PCR Forward Primer（10 μM）を15 μL（1 μL/反応 × 15）、遺伝子A PCR Reverse Primer（10 μM）を15 μL（1 μL/反応 × 15）、RNase Free H2Oを90 μL（6 μL/反応 × 15）添加する。Total volume: 270 μL（18 μL/反応 × 15反応）。ピペッティング10回で混合し、短時間遠心（1,000 × g、5秒間）で気泡を除去し、氷上に保持する。"
+  },
+  {
+    "id": 15,
+    "text": "遺伝子B用qPCR Master Mixを調製する。必要反応数は14反応であるため、15反応分を調製する。新しい1.5 mLマイクロ遠心チューブに、TB Green Fast qPCR Mix（2×）を150 μL、遺伝子B PCR Forward Primer（10 μM）を15 μL、遺伝子B PCR Reverse Primer（10 μM）を15 μL、RNase Free H2Oを90 μL添加する。Total volume: 270 μL。ピペッティング10回で混合し、短時間遠心（1,000 × g、5秒間）で気泡を除去し、氷上に保持する。"
+  },
+  {
+    "id": 16,
+    "text": "遺伝子C–G用qPCR Master Mixをそれぞれ調製する。各遺伝子の必要反応数は2反応（Plate_2のみ）であるため、3反応分（overage factor 1.5、最小ピペッティング容量確保のため）ずつ調製する。遺伝子C、D、E、F、Gそれぞれにつき新しい1.5 mLマイクロ遠心チューブを用意し、TB Green Fast qPCR Mix（2×）を30 μL（10 μL/反応 × 3反応）、対応する遺伝子のPCR Forward Primer（10 μM）を3 μL（1 μL/反応 × 3）、PCR Reverse Primer（10 μM）を3 μL、RNase Free H2Oを18 μL（6 μL/反応 × 3）添加する。Total volume: 54 μL/遺伝子。各チューブでピペッティング10回で混合し、短時間遠心（1,000 × g、5秒間）で気泡を除去し、氷上に保持する。"
+  },
+  {
+    "id": 17,
+    "text": "Step 13で決定したウェル配置に従い、96-well PCR用プレートに各遺伝子のqPCR Master Mixを分注する。【遺伝子A】A1–A12（Plate_1サンプル1–12）とC1–C2（Plate_2サンプル13–14）に18 ± 0.5 μLずつ分注、合計14ウェル。【遺伝子B】B1–B12とD1–D2に18 ± 0.5 μLずつ分注、合計14ウェル。【遺伝子C】E1–E2に18 ± 0.5 μLずつ分注。【遺伝子D】F1–F2に18 ± 0.5 μLずつ分注。【遺伝子E】G1–G2に18 ± 0.5 μLずつ分注。【遺伝子F】H1–H2に18 ± 0.5 μLずつ分注。【遺伝子G】A13–A14に18 ± 0.5 μLずつ分注。全38ウェルにMaster Mixが分注される。マルチチャンネルピペッターを使用すると効率的。"
+  },
+  {
+    "id": 18,
+    "text": "Step 12で調製したcDNA（RT反応産物）2.0 ± 0.1 μLを、対応するqPCRプレートのウェルに添加する。具体的には、【Plate_1サンプル】Sample 1 Gene AのcDNA 2 μLをウェルA1に、Sample 1 Gene BのcDNA 2 μLをウェルB1に添加、Sample 2–12も同様にA2–A12とB2–B12に対応するcDNAを添加。【Plate_2サンプル】Sample 13 Gene A–GのcDNA 2 μLをそれぞれC1、D1、E1、F1、G1、H1、A13に添加、Sample 14 Gene A–GのcDNA 2 μLをそれぞれC2、D2、E2、F2、G2、H2、A14に添加。cDNA添加後、最終qPCR反応液量は20 μL/ウェル（qPCR Master Mix 18 μL + cDNA 2 μL）となる。"
+  },
+  {
+    "id": 19,
+    "text": "96-well PCR用プレートを光学的に透明なシーリングフィルムで密封し、プレートスピナーまたは卓上遠心機（1,000 × g、1分間、室温）で遠心して液をウェル底に集め、気泡を除去する。気泡が残存する場合は、軽くタッピングして除去する。このプレートは、LightCycler 96 Systemでの実行準備が完了した「試薬調整のされたPCR用プレート」である。プレートは4 °Cで最大24時間保管可能、または直ちにqPCR装置のサンプルホルダーにセット可能。実験ノートに、使用試薬ロット番号、サンプルID、ウェル配置、調製日時を記録し、トレーサビリティを確保する。"
+  }
+]

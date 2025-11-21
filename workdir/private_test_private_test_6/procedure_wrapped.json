@@ -1,0 +1,72 @@
+{
+  "procedure_steps": [
+    {
+      "id": 1,
+      "text": "Pre-experimental setup: Set up the fume hood and verify proper ventilation. Prepare personal protective equipment (PPE): safety goggles, lab coat, and chemical-resistant gloves (nitrile). Place magnetic stirrer, thermostated water bath, and all glassware inside the fume hood. Set the water bath to 25.0 ± 0.5 °C and allow 10-15 minutes for temperature stabilization. SAFETY: BZ reactions generate bromine (Br₂) vapor, which is toxic and corrosive; work in a fume hood at all times."
+    },
+    {
+      "id": 2,
+      "text": "Prepare clean glassware: 3 reaction vials (50 mL screw-cap bottles), 3 beakers (100 mL), 1 Petri dish (flat-bottom, diameter ≥ 10 cm), volumetric pipettes (10 mL), micropipettes (100-1000 µL), glass stirring rods, and 3 magnetic stir bars. Rinse all glassware three times with deionized water and air-dry."
+    },
+    {
+      "id": 3,
+      "text": "Prepare stock solutions in 50 mL volumetric flasks: (1) Dissolve 7.545 g NaBrO₃ (MW = 150.89 g/mol) in deionized water and dilute to exactly 50.0 mL to make 1 M NaBrO₃ stock. (2) Dissolve 5.203 g malonic acid (MW = 104.06 g/mol) in deionized water and dilute to exactly 50.0 mL to make 1 M malonic acid stock. Mix each solution by inverting 10 times. NOTE: 50 mL stocks provide sufficient volume for all three conditions (total usage: NaBrO₃ 30 mL, malonic acid 30 mL) with safety margin."
+    },
+    {
+      "id": 4,
+      "text": "Label three reaction vials as 'Condition A (Baseline)', 'Condition B (0.5× NaBrO₃)', and 'Condition C (1.5× NaBrO₃)'. Record labeling, date, and experimenter name in the laboratory notebook."
+    },
+    {
+      "id": 5,
+      "text": "Label three 50 mL reaction vials as 'Condition A (Baseline)', 'Condition B (0.5× NaBrO₃)', and 'Condition C (1.5× NaBrO₃)' and prepare all reaction mixtures before beginning measurements to allow efficient sequential measurement workflow. Prepare Condition A (Baseline): In the fume hood, add to the vial labeled 'Condition A' in this exact order: (1) 10.0 mL of 1 M NaBrO₃ stock using a volumetric pipette, (2) 10.0 mL of 1 M malonic acid stock, (3) 10.0 mL of 2 M H₂SO₄ (CAUTION: corrosive; add slowly down the side of the vial), (4) 2.5 mL of 1 M NaBr. Immediately cap the vial tightly. The solution will turn yellow-orange due to Br₂ formation. Swirl gently and place in the 25.0 °C water bath. The yellow color should fade to colorless over 10-20 minutes as bromide is depleted."
+    },
+    {
+      "id": 6,
+      "text": "Prepare Condition B (0.5× NaBrO₃): In the fume hood, add to the 'Condition B' vial: (1) 5.0 mL of 1 M NaBrO₃ stock, (2) 5.0 mL of deionized water (to maintain total volume), (3) 10.0 mL of 1 M malonic acid stock, (4) 10.0 mL of 2 M H₂SO₄, (5) 2.5 mL of 1 M NaBr. Cap tightly, swirl gently, and place in the water bath. Monitor for decolorization."
+    },
+    {
+      "id": 7,
+      "text": "Prepare Condition C (1.5× NaBrO₃): In the fume hood, add to the 'Condition C' vial: (1) 15.0 mL of 1 M NaBrO₃ stock, (2) 10.0 mL of 1 M malonic acid stock, (3) 10.0 mL of 2 M H₂SO₄, (4) 2.5 mL of 1 M NaBr. Note: Total volume is 37.5 mL for this condition. Cap tightly, swirl gently, and place in the water bath. Record the volume difference in the notebook."
+    },
+    {
+      "id": 8,
+      "text": "Oscillation measurement - Condition A: Once the Condition A solution is colorless (bromide depleted, typically 10-20 minutes), remove the vial from the water bath, uncap in the fume hood, add a magnetic stir bar, and add exactly 0.60 mL of 25 mM ferroin solution using a micropipette. The solution turns red. Place the vial on a magnetic stirrer set to gentle stirring (200-300 rpm; stir bar should rotate smoothly without vortex). Start a stopwatch at t = 0 (ferroin addition time). Oscillations should begin within 2-10 minutes (red ⇄ blue color changes)."
+    },
+    {
+      "id": 9,
+      "text": "Measure oscillation period for Condition A: Once regular oscillations are established (after 2-5 initial cycles), measure the time for one complete cycle (red → blue → red or blue → red → blue). Record transition times (e.g., red-to-blue at t₁, blue-to-red at t₂, next red-to-blue at t₃). Calculate period τ = (t₃ - t₁). Continue for at least 12 consecutive cycles and record all individual periods (τ₁, τ₂, ..., τ₁₂) in a data table. Calculate mean period τ_mean = (Σ τᵢ) / 12 and standard deviation SD = √[Σ(τᵢ - τ_mean)² / 11]. Record in notebook."
+    },
+    {
+      "id": 10,
+      "text": "Oscillation measurement - Condition B: After completing Condition A measurements (approximately 30-40 minutes), proceed with Condition B. Remove the decolorized Condition B vial, add stir bar, add 0.60 mL ferroin, place on stirrer, and start timing. Measure 12 consecutive oscillation periods using the same method as Condition A. Calculate τ_mean and SD for Condition B. Record all data in a separate table. NOTE: Condition B (lower NaBrO₃) is expected to show longer oscillation periods compared to Condition A."
+    },
+    {
+      "id": 11,
+      "text": "Oscillation measurement - Condition C: After completing Condition B measurements, proceed with Condition C. Remove the decolorized Condition C vial, add stir bar, add 0.60 mL ferroin, place on stirrer, and start timing. Measure 12 consecutive oscillation periods. Calculate τ_mean and SD for Condition C. Record all data. NOTE: Condition C (higher NaBrO₃) is expected to show shorter oscillation periods compared to Condition A."
+    },
+    {
+      "id": 12,
+      "text": "Data analysis - Concentration dependence: Create a summary table with columns: Condition, [NaBrO₃] (M), τ_mean (seconds), SD (seconds), CV (%). Calculate final NaBrO₃ concentrations: Condition A (~0.3 M in 32.5 mL total), Condition B (~0.15 M in 32.5 mL), Condition C (~0.4 M in 37.5 mL). Plot a graph of τ_mean (y-axis) versus [NaBrO₃] (x-axis) to visualize the concentration-period relationship. Describe the trend (e.g., period decreases with increasing NaBrO₃ concentration)."
+    },
+    {
+      "id": 13,
+      "text": "Spatial pattern experiment: In the fume hood, prepare a new BZ mixture in a clean 50 mL beaker. Add in this order: (1) 5.70 mL deionized water, (2) 0.420 g solid NaBrO₃ (weigh to ±0.001 g), (3) 0.17 mL concentrated H₂SO₄ (18 M; CAUTION: add dropwise slowly; solution will heat), (4) 1.0 mL of 1 M malonic acid stock, (5) 0.50 mL of 1 M NaBr, (6) 0.25 mL of 25 mM ferroin. Stir gently with a glass rod. The solution will turn yellow initially and then fade to colorless or pale pink (5-15 minutes)."
+    },
+    {
+      "id": 14,
+      "text": "Spatial pattern observation: Prepare a clean, flat-bottom Petri dish (diameter ≥ 10 cm) on a level surface in the fume hood. Once the mixture from Step 13 is decolorized, gently pour 10-15 mL into the Petri dish to form a thin layer (depth 1-2 mm; just enough to cover the bottom uniformly). Cover with the lid. Place the dish on a white background with uniform lighting. Observe from above at regular intervals (every 2 minutes for 30-60 minutes). Look for localized red or blue spots that expand as concentric circular waves (target patterns) or form spiral waves. Record patterns by sketching at key time points (t = 0, 5, 10, 20, 30 min) and/or taking photographs. Include scale bar and describe pattern evolution (nucleation sites, wave propagation, collisions)."
+    },
+    {
+      "id": 15,
+      "text": "Quantify spatial patterns (optional): If possible, measure the following parameters from sketches or photos: (1) number of nucleation centers (pacemaker points), (2) wavelength (distance between successive wave fronts), (3) wave propagation velocity (mm/min; measure distance traveled by a wave front over time). Record these values in the notebook."
+    },
+    {
+      "id": 16,
+      "text": "Waste disposal and cleanup: Dispose of all BZ reaction mixtures in a designated waste container for acidic halogenated waste (contains H₂SO₄, brominated organics, and iron complexes). Do NOT pour down the sink. Rinse all glassware three times with deionized water. If ferroin staining remains, soak in dilute HNO₃ (1 M) for 10 minutes, then rinse thoroughly. Dry and return glassware to storage. Verify no residual Br₂ odor in the fume hood before leaving."
+    },
+    {
+      "id": 17,
+      "text": "Compile final report: In the laboratory notebook, create a comprehensive summary including: (1) Data table comparing Conditions A, B, C (concentrations, τ_mean, SD, CV). (2) Graph of τ_mean versus [NaBrO₃] with description of trend. (3) Spatial pattern sketches/photos with annotations (time points, scale, pattern types). (4) Experimental conditions metadata (reagent lot numbers, water bath temperature profile, timing of additions, any deviations or unexpected observations). (5) Brief discussion of results in the context of BZ reaction mechanism (e.g., concentration dependence consistent with autocatalytic kinetics; spatial patterns arise from reaction-diffusion coupling)."
+    }
+  ]
+}
